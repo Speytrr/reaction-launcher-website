@@ -28,25 +28,31 @@
   <p>Contact: <strong>ali.kerem.yildirim1453@gmail.com</strong></p>
 
   <h2>2. Pinterest authorization and information</h2>
-  <p>If the user connects Pinterest, Reaction Launcher is intended to use Pinterest's official API and the permissions approved by Pinterest. The app requests read access needed to retrieve the user's own board and Pin information. It is not designed to publish Pins, edit boards, manage advertisements, or access other users' private boards.</p>
-  <p>Information retrieved may include board and Pin identifiers, Pin titles or descriptions when available, image URLs, image files, and other metadata made available by Pinterest's API and required for search and display.</p>
+  <p>If the user connects Pinterest, Reaction Launcher uses Pinterest's official API with two read-only permissions: <code>boards:read</code> and <code>pins:read</code>. It cannot publish or change Pins, edit boards or manage advertisements. The user signs in on Pinterest's own website; the app never asks for a Pinterest password.</p>
+  <p>To find the connected board, the app reads the list of boards of the authorized account. It then retrieves the Pins of that one board: Pin and board identifiers, titles, descriptions, alternative texts, links, creation dates, image addresses and image files.</p>
 
   <h2>3. How information is used</h2>
-  <p>Pinterest information is used to display and search the selected board in Reaction Launcher. Image files may be stored temporarily in a cache on the user's device so that previously retrieved images can load faster and remain usable when the internet or Pinterest is unavailable.</p>
-  <p>The planned cache is managed locally by the app. The user can clear it, and cached items may be removed when the corresponding Pins are no longer present on the connected board or when the cache reaches its configured size limit.</p>
+  <p>Pinterest information is used only to display, search and paste images from the connected board in Reaction Launcher.</p>
+  <p>Images are downloaded when they are displayed or selected and are held in a temporary cache on the user's device while the app is running, so they load faster and remain usable if the internet connection is lost. By default, all Pinterest content is deleted when the app closes. The user can limit the size of the cache, clear it at any time, or choose to keep it after closing the app. When a Pin is removed from the board, its cached data is deleted at the next complete synchronization.</p>
 
   <h2>4. Local storage</h2>
-  <p>Reaction Launcher is designed to keep its settings, authorization information, local reaction collection references, and cached image files on the user's device. The app is not intended to operate a developer-hosted service that stores the user's Pinterest board contents.</p>
-  <p><strong>Important:</strong> The final implementation must be checked to confirm where OAuth tokens and any other credentials are stored, and whether any server or third-party service receives data.</p>
+  <p>All data stays on the user's device, in the user's Windows profile or in a cache folder the user chooses:</p>
+  <ul>
+    <li>The Pinterest app ID, app secret and authorization tokens, encrypted with Windows data protection for the user's Windows account.</li>
+    <li>The list of Pins of the connected board, and cached images. By default they are deleted when the app closes.</li>
+    <li>App settings, and a technical log that contains no passwords, tokens or secrets.</li>
+  </ul>
+  <p>There is no developer-operated server. The app collects no analytics.</p>
 
   <h2>5. Sharing and sale of information</h2>
-  <p>The planned app does not sell users' personal information or share Pinterest board data with advertisers. Pinterest itself processes API requests under its own terms and privacy policy. The app should not send Pinterest content to other parties except where technically necessary for the Pinterest integration or where the user explicitly chooses to do so.</p>
+  <p>The app does not sell or share any information. It connects only to Pinterest: to its API, and to its image servers, which receive the user's IP address with each request, as with any website. Pinterest processes these requests under its own terms and privacy policy. An image reaches another application only when the user pastes it there.</p>
 
   <h2>6. Data retention and deletion</h2>
-  <p>Local cached images and app settings remain on the user's device until deleted by the user or removed by the app's cache-management behavior. The user can disconnect Pinterest authorization through Pinterest's account settings and can remove local app data by using the app's available controls or uninstalling the app and deleting its remaining data folder.</p>
+  <p>"Disconnect" in the app deletes the authorization tokens, the list of Pins and all cached Pinterest images from the device, and asks Pinterest to revoke the access. The app ID and app secret are kept for a later connection. The user can also remove the app's access in Pinterest's account settings.</p>
+  <p>Uninstalling the app and deleting the folder <code>%LOCALAPPDATA%\ReactionLauncher</code>, and the cache folder if another one was chosen, removes all remaining data. Local reactions are the user's own files and are not affected.</p>
 
   <h2>7. Security</h2>
-  <p>Reasonable measures should be used to protect locally stored authorization information and cached files. No method of electronic storage is completely secure. The final app should never ask the user to provide their Pinterest password directly to Reaction Launcher; authorization should take place through Pinterest.</p>
+  <p>Connections to Pinterest are encrypted. Authorization data is stored encrypted and can be read only by the user's Windows account. No method of electronic storage is completely secure.</p>
 
   <h2>8. Children's privacy</h2>
   <p>Reaction Launcher is not specifically directed at children and is not intended to knowingly collect personal information from children.</p>
